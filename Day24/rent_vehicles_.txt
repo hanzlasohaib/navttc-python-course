@@ -1,0 +1,55 @@
+class Vehicle:
+    def __init__(self, brand, model, price):
+        self.__brand = brand
+        self.__model = model
+        self.__price = price
+
+    def get_brand(self):
+        return self.__brand
+
+    def get_model(self):
+        return self.__model
+
+    def get_price(self):
+        return self.__price
+
+    def set_price(self, new_price):
+        if new_price > 0:
+            self.__price = new_price
+        else:
+            print("Invalid price!")
+
+    def calc(self, days):
+        return self.__price * days
+
+
+class Car(Vehicle):
+    def calc(self, days):
+        r = self.get_price() * days
+        if days >= 5:
+            r *= 0.9
+        return r
+
+
+class Bike(Vehicle):
+    def calc(self, days):
+        return self.get_price() * days
+
+
+class Truck(Vehicle):
+    def calc(self, days):
+        return self.get_price() * days
+
+
+v = [
+    Car("Toyota", "Corolla", 3000),
+    Bike("Honda", "CD70", 800),
+    Truck("Suzuki", "500", 7000)
+]
+
+v[0].set_price(3500)
+v[1].set_price(900)
+v[2].set_price(7500)
+
+for i in v:
+    print(f"{i.get_brand()} {i.get_model()} Rent for 5 days: Rs.{i.calc(5)}")

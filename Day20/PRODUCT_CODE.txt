@@ -1,0 +1,63 @@
+# 3. E-Commerce Order System
+
+# Design an e-commerce order system using inheritance.
+
+# Requirements:
+
+# Base class Product → attributes: name, price
+
+# Subclass Electronics → extra attribute: warranty_years
+
+# Subclass Clothing → extra attribute: size
+
+# Method show_info() should display all details (use super() for shared info).
+
+# Goal:
+# Create at least one product of each type and display their details.
+
+from abc import ABC, abstractmethod
+class Product:
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+    @abstractmethod
+    def show_details(self):
+        pass
+    
+    def show(self):
+        return f"{self.name}, {self.price}"
+    
+class Electronics(Product):
+    def __init__(self, name, price, warranty_year):
+        super().__init__(name, price)
+        self.warranty_year = warranty_year
+
+    def show_details(self):
+        base = super().show()
+        return f"{base}, {self.warranty_year}"
+    
+class Clothing(Product):
+    def __init__(self, name, price, size):
+        super().__init__(name, price)
+        self.size = size
+    def show_detials(self):
+
+         base = super().show()
+         return f"{base}, {self.size}"
+electro = [
+    Electronics("iron", 8788, "one_year"),
+    Electronics("washing_machine", 65000, "six_month" )
+    
+
+]
+cloth = [
+    Clothing("T-shirt", 999, "large")
+]    
+
+
+
+for i in electro:
+    print(i.show_details())
+
+for t in cloth:
+    print(t.show_detials())

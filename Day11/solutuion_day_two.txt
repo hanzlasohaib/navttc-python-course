@@ -1,0 +1,51 @@
+# -------- Strings --------
+# 11. Take a string and print it in reverse without slicing.
+s = 'hello'
+rev = ''
+for ch in s:
+    rev = ch + rev
+print(rev)
+
+# 12. Count how many vowels are in a given string.
+s = 'banana'
+count = 0
+for ch in s:
+    if ch in 'aeiou':
+        count += 1
+print(count)
+
+# 13. Replace all spaces in a string with dashes (-).
+s = 'I love Python'
+print(s.replace(' ', '-'))
+
+# 14. Check if a string is a palindrome.
+s = 'madam'
+print(s == s[::-1])
+
+
+# 16. Take a string and print only characters at even indexes.
+s = 'python'
+print(s[::2])
+
+# 17. Find the first and last character of a string.
+s = 'world'
+print(s[0], s[-1])
+
+# 18. Concatenate three strings and print the result.
+a, b, c = 'Hi', 'Python', 'World'
+print(a + b + c)
+
+
+# -------- Conditionals --------
+# 19. Take user input as age and print 'Child' if <12, 'Teen' if 12–19, else 'Adult'.
+age = 15
+if age < 12:
+    print('Child')
+elif age < 20:
+    print('Teen')
+else:
+    print('Adult')
+
+# 20. Check if a number is divisible by 3 and 5.
+n = 15
+print(n % 3 == 0 and n % 5 == 0)

@@ -1,0 +1,95 @@
+# A base class BankAccount with private attributes __account_number, __balance, and __holder_name.
+
+# Methods:
+
+# deposit(amount) → increases balance.
+
+# withdraw(amount) → decreases balance if sufficient funds.
+
+# get_balance() → returns balance (use encapsulation to access the private variable).
+
+# Two subclasses:
+
+# SavingsAccount → adds an interest_rate and a method add_interest().
+
+# CurrentAccount → allows overdraft (negative balance up to a limit).
+
+# Demonstrate polymorphism by calling a common method (like account_summary()) for both account types showing different details.
+
+
+
+
+
+class BankAccount:
+    def __init__(self, account_number, balance, holder_name):
+        self.__account_number = account_number
+        self.__balance = balance
+        self.__holder_name = holder_name
+
+    
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            print(f"Deposited Rs.{amount}. New balance: Rs.{self.__balance}")
+        else:
+            print("Invalid deposit amount!")
+
+    
+    def withdraw(self, amount):
+        if 0 < amount <= self.__balance:
+            self.__balance -= amount
+            print(f"Withdrew Rs.{amount}. Remaining balance: Rs.{self.__balance}")
+        else:
+            print("Insufficient balance or invalid amount!")
+
+    
+    def get_balance(self):
+        return self.__balance
+
+
+    def account_summary(self):
+        return f"Account Holder: {self.__holder_name}, Balance: Rs.{self.__balance}"
+
+
+class SavingsAccount(BankAccount):
+    def __init__(self, account_number, balance, holder_name, interest_rate):
+        super().__init__(account_number, balance, holder_name)
+        self.interest_rate = interest_rate
+
+    def add_interest(self):
+        interest = self.get_balance() * self.interest_rate
+        self.deposit(interest)
+        print(f"Interest Rs.{interest}")
+
+    def account_summary(self):
+        return f"Savings Account -> {super().account_summary()}, Interest Rate: {self.interest_rate * 100}%"
+
+
+
+class CurrentAccount(BankAccount):
+    def __init__(self, account_number, balance, holder_name, overdraft_limit=5000):
+        super().__init__(account_number, balance, holder_name)
+        self.overdraft_limit = overdraft_limit
+
+    def withdraw(self, amount):
+        if 0 < amount <= self.get_balance() + self.overdraft_limit:
+            new_balance = self.get_balance() - amount
+            print(f"Withdraw Rs.{amount}. New balance (including overdraft): Rs.{new_balance}")
+        else:
+            print("Overdraft limit exceeded or invalid amount")
+
+    def account_summary(self):
+        return f"Current Account -> {super().account_summary()}, Overdraft Limit: Rs.{self.overdraft_limit}"
+
+
+savings = SavingsAccount("ACC001", 10000, "Ali", 0.05)
+current = CurrentAccount("ACC002", 5000, "Sara", 8000)
+
+savings.deposit(2000)
+savings.add_interest()
+current.withdraw(10000)
+
+
+accounts = [savings, current]
+for acc in accounts:
+    print(acc.account_summary())

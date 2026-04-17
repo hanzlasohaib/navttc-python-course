@@ -1,0 +1,38 @@
+Practice Questions
+
+Uniform Distribution
+Write a program to generate a random floating-point number between 5 and 15 using uniform.
+
+Uniform Dice Simulation
+Use random.uniform(1, 7) to simulate rolling a dice, then convert it into an integer and print the result.
+
+Triangular Distribution (Basic)
+Generate a random number between 10 and 50 using triangular with mode=30. Print 5 such numbers.
+
+Triangular Distribution (Bias)
+Compare random.uniform(1, 100) vs random.triangular(1, 100, 80) by generating 20 numbers each. Which one tends to give bigger values?
+
+Shuffle List
+Create a list [1, 2, 3, 4, 5] and use shuffle() to rearrange its elements. Print before and after.
+
+Shuffle Names
+Given a list of names ["Ali", "Sara", "Ahmed", "Noor"], shuffle them and print the result.
+
+Shuffle vs Sample
+Write a program that shows the difference between shuffle() (changes the original list) and sample() (returns a new shuffled copy).
+
+Seed with Uniform
+Use seed(10) and generate 3 random floats between 1 and 100. Run the program multiple times. Do you get the same results?
+
+Seed with Shuffle
+Take a list [10, 20, 30, 40, 50]. Shuffle it after setting seed(42). Run the program twice — does the shuffled result stay the same?
+
+Mini Project – Random Password Generator
+
+Make a list of characters ['a','b','c','d','1','2','3','4'].
+
+Shuffle the list.
+
+Pick the first 5 elements as a password.
+
+Use seed() to make it reproducible.

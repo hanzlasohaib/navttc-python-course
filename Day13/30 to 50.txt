@@ -1,0 +1,20 @@
+31. Print the factorial of a number using a loop.
+32. Print each character of a string using a loop.
+33. Write a program that keeps asking for a number until user enters 0.
+34. Print the first 10 Fibonacci numbers.
+35. Write a function that returns the square of a number.
+36. Write a function that returns True if a number is prime.
+37. Write a function to calculate the area of a rectangle.
+38. Write a function that takes a string and returns the number of vowels.
+39. Write a function that takes two numbers and returns the greater one.
+40. Write a function that prints the multiplication table of any given number.
+41. Create a list of 5 fruits and print the second one.
+42. Replace 'banana' with 'grape' in a list of fruits.
+43. Remove the last item from a list.
+44. Append 3 numbers into an empty list using a loop.
+45. Create a tuple of 4 colors and print them.
+46. Create a set of numbers and add a new number into it.
+47. Create a dictionary of 3 fruits and their prices. Increase each price by 10.
+48. Write a program that counts how many times each letter appears in a word using dictionary.
+49. Merge two lists into one without using + operator.
+50. Convert a list of numbers into a set to remove duplicates.

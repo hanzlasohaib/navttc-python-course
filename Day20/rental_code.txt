@@ -1,0 +1,70 @@
+from abc import ABC, abstractmethod
+
+class Vehicle(ABC):
+    def __init__(self, brand, model, rental_price):
+        self.brand = brand
+        self.model = model
+        self.rental_price = rental_price
+
+    @abstractmethod
+    def show_details(self):
+        pass
+
+    def calculate_rent(self, days):
+        return days * self.rental_price
+
+
+class Car(Vehicle):
+    def __init__(self, brand, model, rental_price, seats):
+        super().__init__(brand, model, rental_price)
+        self.seats = seats
+
+    def show_details(self):
+        return f"Brand: {self.brand}, Model: {self.model}, Seats: {self.seats}, Price per day: Rs.{self.rental_price}"
+
+
+class Bike(Vehicle):
+    def __init__(self, brand, model, rental_price, cc):
+        super().__init__(brand, model, rental_price)
+        self.cc = cc
+
+    def show_details(self):
+        return f"Brand: {self.brand}, Model: {self.model}, Engine Power: {self.cc}cc, Price per day: Rs.{self.rental_price}"
+
+
+cars = [
+    Car("Toyota", "Corolla", 5000, 5),
+    Car("Honda", "Civic", 6000, 5)
+]
+
+bikes = [
+    Bike("Yamaha", "R15", 2000, 150),
+    Bike("Suzuki", "GS150", 1500, 150)
+]
+
+
+choice = input("Enter 'car' for Car or 'bike' for Bike: ").lower()
+
+if choice == "car":
+    
+    print("1.", cars[0].show_details())
+    print("2.", cars[1].show_details())
+
+    selected = int(input("Select Car (1 or 2): ")) - 1
+    days = int(input("Enter number of days to rent: "))
+    total = cars[selected].calculate_rent(days)
+    print(f"Total Rent for {days} days: Rs.{total}")
+
+elif choice == "bike":
+    print("Available Bikes:")
+    print("1.", bikes[0].show_details())
+    print("2.", bikes[1].show_details())
+
+    selected = int(input("Select Bike (1 or 2): ")) - 1
+    days = int(input("Enter number of days to rent: "))
+    total = bikes[selected].calculate_rent(days)
+    print(f"Total Rent for {days} days: Rs.{total}")
+
+else:
+    print("Invalid choice! Please run the program again.")
+

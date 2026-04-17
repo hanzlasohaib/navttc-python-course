@@ -1,0 +1,43 @@
+Q1. random.random()
+
+Generate 5 random floating-point numbers between 0 and 1.
+
+Q2. randint()
+
+Simulate rolling a dice 10 times (values between 1 and 6).
+
+Q3. randrange()
+
+Pick 10 random even numbers between 0 and 50 using randrange().
+
+Q4. choice()
+
+You have a list of fruits = ["Apple", "Mango", "Banana", "Orange"]. Randomly pick one fruit.
+
+Q5. sample()
+
+From numbers 1–20, randomly select 5 numbers without repetition.
+
+Q6. choices()
+
+From the same fruits list, pick 5 fruits with replacement (so repeats are allowed).
+
+Q7. shuffle()
+
+Shuffle a deck of cards (list from 1–52) and print the first 5 cards.
+
+Q8. uniform()
+
+Generate 10 random floating-point numbers between 5 and 10.
+
+Q9. gauss() (High Priority)
+
+Simulate exam scores of 20 students using random.gauss(70, 10) and calculate their average.
+
+Q10. seed() + gauss()
+
+Use random.seed(5) to generate 5 numbers with random.gauss(50, 15). Run it twice and check if results are reproducible.
+
+
+
+

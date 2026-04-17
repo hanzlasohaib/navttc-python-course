@@ -1,0 +1,90 @@
+Banking System
+
+Create a banking system using inheritance.
+
+Requirements:
+
+A Base class Account with attributes: account_number, balance, and a method deposit().
+
+A Derived class SavingsAccount that adds:
+
+Method add_interest() (adds 5% interest to balance).
+
+Another Derived class CurrentAccount that adds:
+
+Method withdraw() (subtracts from balance if enough funds are available).
+
+Goal:
+Demonstrate creating both account types, depositing, adding interest, and withdrawing.
+
+2. School Management System
+
+You need to manage school data using inheritance.
+
+Requirements:
+
+Class Person → attributes: name, age
+
+Class Teacher (inherits from Person) → attributes: subject, salary
+
+Class Student (inherits from Person) → attributes: grade, student_id
+
+Add show_details() method in each class (use super() where needed).
+
+Goal:
+Create objects for both teachers and students, and display their details neatly.
+
+3. E-Commerce Order System
+
+Design an e-commerce order system using inheritance.
+
+Requirements:
+
+Base class Product → attributes: name, price
+
+Subclass Electronics → extra attribute: warranty_years
+
+Subclass Clothing → extra attribute: size
+
+Method show_info() should display all details (use super() for shared info).
+
+Goal:
+Create at least one product of each type and display their details.
+
+4. Vehicle Rental System
+
+Build a simple vehicle rental system.
+
+Requirements:
+
+Base class Vehicle → attributes: brand, model, rental_price
+
+Subclass Car → extra attribute: seats
+
+Subclass Bike → extra attribute: cc (engine power)
+
+Method calculate_rent(days) → returns total rent (days × rental_price)
+
+Goal:
+Ask the user which vehicle they want to rent, and calculate total rent for given days.
+
+5. Hotel Booking System
+
+Create a system to handle hotel rooms.
+
+Requirements:
+
+Base class Room → attributes: room_number, price_per_night
+
+Subclass DeluxeRoom → adds service_charge (flat amount added to price)
+
+Subclass Suite → adds extra_bed_cost
+
+Method calculate_total(days) → total = (price_per_night × days) + extras
+
+Goal:
+Take user input for room type and nights, then calculate total cost.
+
+
+
+

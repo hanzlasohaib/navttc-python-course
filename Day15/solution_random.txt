@@ -1,0 +1,92 @@
+ Uniform Distribution
+# Write a program to generate a random floating-point number between 5 and 15 using uniform.
+
+import random
+print(random.uniform(5,15))
+
+# Uniform Dice Simulation
+# Use random.uniform(1, 7) to simulate rolling a dice, then convert it into an integer and print the result.
+
+dice = random.uniform(1,7)
+dice_convert = int(dice)
+print(dice_convert)
+
+# Triangular Distribution (Basic)
+# Generate a random number between 10 and 50 using triangular with mode=30. Print 5 such numbers.
+
+gen_random = [random.triangular(10,50,30) for _ in range(6)]
+print(gen_random)
+
+# Triangular Distribution (Bias)
+# Compare random.uniform(1, 100) vs random.triangular(1, 100, 80) by generating 20 numbers each. Which one tends to give bigger values?
+
+gen_uni = [random.uniform(1,100) for _ in range(21)]
+gen_tri = [random.triangular(1,100,80) for _ in range(21)]
+
+if gen_uni > gen_tri:
+    print(f"Uniform values is Bigger {gen_uni}")
+elif gen_tri > gen_uni:
+    print(f"Triangular values is Bigger {gen_tri}")
+else:
+    print("no values is bigger")
+
+# Shuffle List
+# Create a list [1, 2, 3, 4, 5] and use shuffle() to rearrange its elements. Print before and after.
+
+create_list = [1,2,3,4,5]
+print(f"Before shuffle = > {create_list}")
+random.shuffle(create_list)
+print(f"After shuffle = > {create_list}")
+
+# Shuffle Names
+# Given a list of names ["Ali", "Sara", "Ahmed", "Noor"], shuffle them and print the result.
+
+names =  ["Ali", "Sara", "Ahmed", "Noor"]
+random.shuffle(names)
+print(names)
+
+# Shuffle vs Sample
+# Write a program that shows the difference between shuffle() (changes the original list) and sample() (returns a new shuffled copy).
+
+list_1 = [1,2,3,4,5]
+random.shuffle(list_1)
+print(list_1)
+
+list_2 = [ 1,2,3,4,5]
+random.sample(list_2, len(list_2))
+print(list_2)
+
+
+# Seed with Uniform
+# Use seed(10) and generate 3 random floats between 1 and 100. Run the program multiple times. Do you get the same results?
+
+random.seed(10)
+get_float = [random.uniform(1,100) for _ in range(3)]
+print(get_float)
+
+# Seed with Shuffle
+# Take a list [10, 20, 30, 40, 50]. Shuffle it after setting seed(42). Run the program twice — does the shuffled result stay the same?
+
+list_3 = [10,20,30,40,50]
+random.seed(42)
+random.shuffle(list_3)
+print(list_3)
+
+# Mini Project – Random Password Generator
+
+# Make a list of characters ['a','b','c','d','1','2','3','4'].
+
+# Shuffle the list.
+
+# Pick the first 5 elements as a password.
+
+# Use seed() to make it reproducible.
+
+
+list_char = ['a','b','c','d','1','2','3','4']
+random.seed(123)
+random.shuffle(list_char)
+pick = "".join(list_char[:5])
+print(list_char)
+print(pick)
+        

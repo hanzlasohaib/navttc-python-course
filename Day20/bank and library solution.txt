@@ -1,0 +1,207 @@
+class Account:
+    def __init__(self, account_number, balance=0):
+        self.account_number = account_number
+        self.balance = balance
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.balance += amount
+            print(f"Deposited Rs.{amount}. New balance: Rs.{self.balance}")
+        else:
+            print(" Deposit amount must be positive.")
+
+    def show_balance(self):
+        print(f"Account No: {self.account_number} | Current Balance: Rs.{self.balance}")
+
+
+
+class SavingsAccount(Account):
+    def add_interest(self):
+        interest = self.balance * 0.05
+        self.balance += interest
+        print(f" Interest added: Rs.{interest:.2f}. New balance: Rs.{self.balance:.2f}")
+
+
+
+class CurrentAccount(Account):
+    def withdraw(self, amount):
+        if amount <= self.balance:
+            self.balance -= amount
+            print(f" Withdrawn Rs.{amount}. Remaining balance: Rs.{self.balance}")
+        else:
+            print(" Insufficient funds for withdrawal!")
+
+
+
+
+
+print("\nSelect Account Type:")
+print("1. Savings Account")
+print("2. Current Account")
+
+choice = input("Enter your choice (1 or 2): ")
+
+
+acc_num = input("Enter your account number: ")
+balance = float(input("Enter initial balance: "))
+
+if choice == "1":
+    account = SavingsAccount(acc_num, balance)
+    print("\n Savings Account created successfully!")
+elif choice == "2":
+    account = CurrentAccount(acc_num, balance)
+    print("\n Current Account created successfully!")
+else:
+    print(" Invalid choice!")
+    exit()
+
+
+while True:
+    
+    print("1. Deposit Money")
+    print("2. Withdraw Money (for Current Account)")
+    print("3. Add Interest (for Savings Account)")
+    print("4. Show Balance")
+    print("5. Exit")
+    print("------------------------")
+
+    option = input("Choose an option: ")
+
+    if option == "1":
+        amt = float(input("Enter deposit amount: "))
+        account.deposit(amt)
+
+    elif option == "2":
+        if isinstance(account, CurrentAccount):
+            amt = float(input("Enter withdrawal amount: "))
+            account.withdraw(amt)
+        else:
+            print(" Withdrawals only available for Current Accounts.")
+
+    elif option == "3":
+        if isinstance(account, SavingsAccount):
+            account.add_interest()
+        else:
+            print(" Interest only available for Savings Accounts.")
+
+    elif option == "4":
+        account.show_balance()
+
+    elif option == "5":
+        print(" Thank you for using Python Bank! Goodbye.")
+        break
+
+    else:
+        print(" Invalid option. Please try again.")
+
+
+
+
+
+
+
+
+
+
+class Library:
+    def __init__(self):
+        self.books = [
+            "Rich Dad Poor Dad",
+            "The 5 AM Club",
+            "Atomic Habits",
+            "Think and Grow Rich",
+            "Robin Hood’s Adventure",
+            "The Power of Habit",
+            "Deep Work",
+            "Can’t Hurt Me",
+            "The Subtle Art of Not Giving a F*ck",
+            "Ikigai"
+        ]
+
+    def info(self):
+        print("\nLibrary Menu:")
+        print("1. Add a Book")
+        print("2. Remove a Book")
+        print("3. Search for a Book")
+        print("4. Display All Books")
+        print("5. Exit")
+
+    def adding_book(self):
+        inp_add = input("Enter your book name to add: ")
+        self.books.append(inp_add)
+        print(f" '{inp_add}' has been added successfully.")
+
+    def remove_book(self):
+        rem_inp = input("Enter the book name to remove: ")
+        if rem_inp in self.books:
+            self.books.remove(rem_inp)
+            print(f" '{rem_inp}' has been removed successfully.")
+        else:
+            print(" Book not found in the library.")
+
+    def search_books(self):
+        sear = input("Enter the book name to search: ")
+        if sear in self.books:
+            print(f" '{sear}' is available in the library.")
+        else:
+            print(" Book not found.")
+
+    def display_all(self):
+        print("\n All Available Books:")
+        for n in self.books:
+            print("-", n)
+
+
+class DigitalLibrary(Library):
+    def __init__(self):
+        super().__init__()  
+        self.purchased_books = []  
+
+    def buy_book(self):
+        book_name = input("Enter the name of the book to buy: ")
+        if book_name in self.books:
+            self.purchased_books.append(book_name)
+            print(f" You have purchased '{book_name}'.")
+        else:
+            print(" Sorry, that book is not available in the library.")
+
+    def view_purchased_books(self):
+        if not self.purchased_books:
+            print(" You haven’t purchased any books yet.")
+        else:
+            print("\n Purchased Books:")
+            for b in self.purchased_books:
+                print("-", b)
+
+
+# Main Program
+digital_library = DigitalLibrary()
+
+while True:
+    
+    print("Welcome to the Digital Library")
+    print("==============================")
+    digital_library.info()
+    print("6. Buy a Book (Digital)")
+    print("7. View Purchased Books")
+
+    choice = input("Enter your choice (1-7): ")
+
+    if choice == "1":
+        digital_library.adding_book()
+    elif choice == "2":
+        digital_library.remove_book()
+    elif choice == "3":
+        digital_library.search_books()
+    elif choice == "4":
+        digital_library.display_all()
+    elif choice == "5":
+        print(" Exiting the program... Goodbye!")
+        break
+    elif choice == "6":
+        digital_library.buy_book()
+    elif choice == "7":
+        digital_library.view_purchased_books()
+    else:
+        print(" Invalid option, please try again.")
+
